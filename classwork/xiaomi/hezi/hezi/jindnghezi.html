@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <!-- 设置文档字符编码，确保中文内容正常显示。 -->
+    <meta charset="UTF-8" />
+    <!-- 让页面在不同宽度的设备上按实际视口宽度布局。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 设置浏览器标签页中显示的页面标题。 -->
+    <title>京东商品导购</title>
+    <style>
+      /* 统一所有元素的基础间距和盒模型计算方式。 */
+      * {
+        margin: 0; /* 清除浏览器默认外边距。 */
+        padding: 0; /* 清除浏览器默认内边距。 */
+        box-sizing: border-box; /* 让宽高包含内容、内边距和边框。 */
+      }
+
+      /* 设置页面主体的高度、居中方式及全局背景和字体。 */
+      body {
+        min-height: 150vh; /* 页面最小高度为视口高度的 1.5 倍。 */
+        display: flex; /* 使用弹性布局定位页面内容。 */
+        justify-content: center; /* 沿主轴水平居中内容。 */
+        align-items: center; /* 沿交叉轴垂直居中内容。 */
+        background: #f3f3f3; /* 设置浅灰色页面背景。 */
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif; /* 优先使用常见中文字体，并提供无衬线回退字体。 */
+      }
+
+      /* 外层容器占满可用宽度，承载导购卡片。 */
+      .guide-wrap {
+        width: 100%; /* 让外层容器铺满父级宽度。 */
+      }
+
+      /* 设置导购内容面板的尺寸、底色、圆角、阴影和内边距。 */
+      .guide-box {
+        width: 740px; /* 设置面板宽度。 */
+        height: 800px; /* 设置面板高度。 */
+        margin: 0 auto; /* 上下外边距为零，左右自动以实现水平居中。 */
+        background: #fff; /* 设置白色面板背景。 */
+        border-radius: 15px; /* 为面板设置圆角。 */
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); /* 添加柔和的外部阴影。 */
+        padding: 18px 18px 10px; /* 设置面板内容的上、左右及下内边距。 */
+      }
+
+      /* 调整页面主标题的对齐方式、字号、颜色和字间距。 */
+      h1 {
+        text-align: center; /* 将标题文字居中显示。 */
+        font-size: 34px; /* 设置标题字号。 */
+        line-height: 1.2; /* 设置标题行高比例。 */
+        color: #333; /* 设置标题文字为深灰色。 */
+        margin-bottom: 18px; /* 在标题下方留出间距。 */
+        letter-spacing: 2px; /* 增加标题字符之间的间隔。 */
+      }
+
+      /* 使用三列网格排列商品卡片并设置行列间距。 */
+      .product-list {
+        display: grid; /* 使用 CSS Grid 布局商品列表。 */
+        grid-template-columns: repeat(3, 1fr); /* 创建三列等宽网格。 */
+        gap: 18px 16px; /* 设置行间距为 18px、列间距为 16px。 */
+        height: calc(100% - 60px); /* 列表高度为父级高度减去标题等预留空间。 */
+      }
+
+      /* 设置单个商品卡片的外观、内边距和可交互提示。 */
+      .product {
+        background: #fff; /* 设置卡片白色背景。 */
+        border: 10px groove #9966cc; /* 设置紫色凹槽样式的边框。 */
+        box-shadow: 3px 3px 12px #ccc; /* 为卡片添加灰色阴影。 */
+        border-radius: 8px; /* 将卡片边角设为圆角。 */
+        padding: 12px 10px 10px; /* 设置卡片内容的上、左右及下内边距。 */
+        cursor: pointer; /* 鼠标悬停时显示可点击指针。 */
+        transition: border-style 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; /* 让悬停时的边框、阴影和位移平滑过渡。 */
+      }
+
+      /* 鼠标悬停商品卡片时改变边框、阴影并轻微上移。 */
+      .product:hover {
+        border-style: dashed; /* 将边框改为虚线。 */
+        border-color: #9999cc; /* 将边框颜色改为浅紫色。 */
+        box-shadow: 4px 4px 14px #bbb; /* 加深卡片阴影，突出悬停状态。 */
+        transform: translateY(-2px); /* 将卡片向上移动 2px。 */
+      }
+
+      /* 设置商品图片区域的尺寸、溢出裁切和背景。 */
+      .product-image {
+        width: 100%; /* 让图片区域占满卡片内容宽度。 */
+        height: 160px; /* 设置图片区域固定高度。 */
+        overflow: hidden; /* 隐藏超出图片区域的内容。 */
+        border-radius: 6px; /* 为图片区域添加圆角。 */
+        background: #f7f7f7; /* 图片未铺满或加载前显示浅灰背景。 */
+      }
+
+      /* 让商品图片填满图片区域，并按比例裁切显示。 */
+      .product-image img {
+        display: block; /* 去除图片作为行内元素时产生的基线空隙。 */
+        width: 100%; /* 让图片宽度填满图片区域。 */
+        height: 100%; /* 让图片高度填满图片区域。 */
+        object-fit: cover; /* 保持图片比例并裁切多余部分以覆盖区域。 */
+      }
+
+      /* 为商品名称和价格信息设置与图片之间的间距。 */
+      .product-info {
+        padding-top: 12px; /* 在图片和商品信息之间留出上方间距。 */
+      }
+
+      /* 设置商品名称的字号、颜色和可显示高度，并隐藏溢出内容。 */
+      .product-name {
+        font-size: 16px; /* 设置商品名称字号。 */
+        color: #333; /* 设置商品名称为深灰色。 */
+        line-height: 1.5; /* 设置文字行高，提升可读性。 */
+        height: 48px; /* 限制名称区域高度以统一卡片布局。 */
+        overflow: hidden; /* 隐藏超出名称区域的文字。 */
+      }
+
+      /* 突出显示商品价格，并设置其与商品名称的间距。 */
+      .price {
+        margin-top: 6px; /* 在商品名称与价格之间留出间距。 */
+        color: #d91b1b; /* 使用红色突出价格。 */
+        font-size: 18px; /* 设置价格字号。 */
+        font-weight: 700; /* 使用粗体显示价格。 */
+      }
+
+      /* 单独调整价格符号的字号、字重和右侧间距。 */
+      .price span {
+        font-size: 13px; /* 让货币符号小于价格数字。 */
+        font-weight: normal; /* 让货币符号不继承价格数字的粗体。 */
+        margin-right: 2px; /* 在货币符号与价格数字之间留出间隔。 */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 页面外层容器，用于承载居中的导购面板。 -->
+    <div class="guide-wrap">
+      <!-- 商品导购主面板，包含标题和商品列表。 -->
+      <div class="guide-box">
+        <!-- 页面主标题。 -->
+        <h1>京东商品导购</h1>
+
+        <!-- 商品网格列表，内部每个 product 区块对应一件商品。 -->
+        <div class="product-list">
+          <!-- 商品卡片：华为轻薄本，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-1.jpg" alt="商品1" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">华为 MateBook 14 轻薄本</div>
+              <div class="price"><span>￥</span>5499.00</div>
+            </div>
+          </div>
+
+          <!-- 商品卡片：无线蓝牙耳机，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-2.jpg" alt="商品2" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">无线蓝牙耳机 降噪旗舰版</div>
+              <div class="price"><span>￥</span>899.00</div>
+            </div>
+          </div>
+
+          <!-- 商品卡片：运动休闲鞋，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-3.jpg" alt="商品3" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">时尚运动休闲鞋 热卖新品</div>
+              <div class="price"><span>￥</span>299.00</div>
+            </div>
+          </div>
+
+          <!-- 商品卡片：扫地机器人，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-4.jpg" alt="商品4" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">智能扫地机器人 自动清洁</div>
+              <div class="price"><span>￥</span>1699.00</div>
+            </div>
+          </div>
+
+          <!-- 商品卡片：数码相机，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-5.jpg" alt="商品5" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">数码相机 旅行记录必备</div>
+              <div class="price"><span>￥</span>2299.00</div>
+            </div>
+          </div>
+
+          <!-- 商品卡片：男士休闲包，包含商品图片、名称和价格。 -->
+          <div class="product">
+            <div class="product-image">
+              <img src="../images/image5-2-6.jpg" alt="商品6" />
+            </div>
+            <div class="product-info">
+              <div class="product-name">男士皮质休闲包 经典简约</div>
+              <div class="price"><span>￥</span>459.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>爱宠知识</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("../images/bg.gif") repeat;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+
+      .pet-box {
+        width: 370px;
+        min-height: 550px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+        padding: 18px 10px 16px;
+      }
+
+      .pet-panel {
+        width: 350px;
+        min-height: 460px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 14px 14px 0;
+      }
+
+      .title {
+        position: relative;
+        padding-left: 16px;
+        margin: 4px 0 12px;
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        line-height: 1.4;
+      }
+
+      .title::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 4px;
+        height: 26px;
+        background: #bbeb2c;
+        border-radius: 2px;
+      }
+
+      .pet-list {
+        list-style: none;
+      }
+
+      .pet-list li {
+        height: 48px;
+        border-bottom: 1px dashed #ccc;
+        line-height: 48px;
+      }
+
+      .pet-list li::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: #f6d266;
+        border: 1px solid #d7a826;
+        border-radius: 2px;
+        margin: 0 10px 2px 4px;
+        vertical-align: middle;
+        box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+      }
+
+      .pet-list a {
+        display: inline-block;
+        width: calc(100% - 32px);
+        vertical-align: middle;
+        font-size: 18px;
+        color: #333;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: all 0.2s ease;
+      }
+
+      .pet-list a:hover {
+        font-weight: 700;
+        color: #739311;
+        text-shadow: 1px 1px 2px #bbeb2c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pet-box">
+      <div class="pet-panel">
+        <h2 class="title">爱宠知识</h2>
+        <ul class="pet-list">
+          <li><a href="#">养狗比养猫对健康更有利</a></li>
+          <li><a href="#">日本正宗柴犬亮相，你怎么看柴犬？</a></li>
+          <li><a href="#">狗狗歌曲《新年旺旺》</a></li>
+          <li><a href="#">带宠兜风，开车带宠需要注意什么？</a></li>
+          <li><a href="#">【爆笑】这狗狗太不给力了！</a></li>
+          <li><a href="#">狗狗与男童相同着装拍有爱造型照</a></li>
+          <li><a href="#">狗狗各个阶段健康大事件</a></li>
+          <li><a href="#">调皮宠物狗陷在沙发里的搞笑瞬间</a></li>
+          <li><a href="#">为什么每次大小便后，会用脚踢土？</a></li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

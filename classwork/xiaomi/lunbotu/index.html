@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基础浮动弹窗</title>
+    <style>
+        /* 浮动弹窗容器 */
+        .float-box {
+            position: fixed; /* 固定悬浮，滚动页面不动 */
+            right: 20px;
+            bottom: 80px;
+            width: 240px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 12px;
+            z-index: 999; /* 层级，保证在最上层 */
+            display: block;
+        }
+        /* 关闭按钮 */
+        .float-close {
+            position: absolute;
+            right: 8px;
+            top: 4px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+        .float-close:hover {
+            color: red;
+        }
+        /* 图片样式 */
+        .float-img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== 浮动弹窗 ========== -->
+    <div class="float-box" id="floatBox">
+        <span class="float-close" onclick="closeBox()">×</span>
+        <!-- 【在这里替换图片地址】src="" 里面填你的图片链接/本地图片路径 -->
+        <img class="float-img" src="这里放你的图片地址" alt="弹窗图片">
+        <p style="text-align:center;margin:8px 0 0;font-size:14px;">提示文字</p>
+    </div>
+
+    <script>
+        // 关闭弹窗函数
+        function closeBox(){
+            document.getElementById('floatBox').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

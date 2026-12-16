@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文轩图书榜</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #f5f6f8 0%, #edf1f6 100%);
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        color: #2e2e2e;
+      }
+
+      .page {
+        width: 980px;
+        padding: 30px 28px 26px;
+        background: rgba(255, 255, 255, 0.94);
+        border-radius: 18px;
+        box-shadow: 0 14px 34px rgba(36, 52, 73, 0.12);
+      }
+
+      h1 {
+        margin-bottom: 24px;
+        text-align: center;
+        font-size: 38px;
+        line-height: 1.3;
+        letter-spacing: 2px;
+        color: #2d3c4d;
+      }
+
+      .book-list {
+        list-style: none;
+      }
+
+      .book-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 20px 18px;
+        background: linear-gradient(180deg, #fffefb 0%, #fff 100%);
+        border: 1px solid #efefef;
+        border-left: 5px solid #ff9b45;
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgba(31, 41, 55, 0.04);
+      }
+
+      .rank {
+        width: 62px;
+        height: 62px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffbd70 0%, #ff8a3d 100%);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      }
+
+      .cover {
+        width: 150px;
+        height: 190px;
+        flex-shrink: 0;
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #6ea7d8 0%, #a0c5eb 35%, #e9f2ff 100%);
+        box-shadow: 0 10px 18px rgba(55, 92, 131, 0.2);
+      }
+
+      .cover::before,
+      .cover::after {
+        content: "";
+        position: absolute;
+      }
+
+      .cover::before {
+        left: 14px;
+        top: 18px;
+        width: 118px;
+        height: 146px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 8px;
+      }
+
+      .cover::after {
+        left: 28px;
+        bottom: 26px;
+        width: 94px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 -22px 0 rgba(255, 255, 255, 0.5), 0 -44px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .cover-text {
+        position: absolute;
+        left: 18px;
+        top: 30px;
+        right: 18px;
+        z-index: 1;
+        text-align: center;
+        color: #ffffff;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .cover-text span {
+        display: block;
+        font-size: 18px;
+        letter-spacing: 1px;
+      }
+
+      .cover-text small {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        opacity: 0.9;
+      }
+
+      .book-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .title-line {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .book-name {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.6;
+        color: #1f2d3d;
+      }
+
+      .comment {
+        font-size: 16px;
+        color: #ff7c38;
+        font-weight: 600;
+      }
+
+      .meta {
+        margin-top: 8px;
+        font-size: 16px;
+        color: #5d6470;
+        line-height: 1.8;
+      }
+
+      .desc {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #47515d;
+        text-indent: 2em;
+      }
+
+      .buy-row {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 16px;
+      }
+
+      .action {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      .buy {
+        background: #ff9d3a;
+        color: #fff;
+        box-shadow: 0 6px 12px rgba(255, 157, 58, 0.24);
+      }
+
+      .collect {
+        background: #f2f6fb;
+        color: #4c5b6d;
+      }
+
+      .price {
+        color: #d92c2c;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .discount {
+        color: #ff6f3c;
+        font-weight: 600;
+      }
+
+      .old-price {
+        color: #7b8796;
+        text-decoration: line-through;
+      }
+
+      .action:hover {
+        filter: brightness(0.96);
+      }
+
+      @media (max-width: 768px) {
+        .page {
+          width: 92%;
+          padding: 22px 16px;
+        }
+
+        .book-item {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .book-name {
+          font-size: 20px;
+        }
+
+        .buy-row {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>文轩图书榜</h1>
+
+      <ul class="book-list">
+        <li class="book-item">
+          <div class="rank">99</div>
+
+          <div class="cover" aria-label="图书封面">
+            <div class="cover-text">
+              <span>Web前端</span>
+              <small>HTML5/CSS3/JS</small>
+            </div>
+          </div>
+
+          <div class="book-info">
+            <div class="title-line">
+              <div class="book-name">99 Web前端开发技术：HTML5、CSS3、JavaScript（第3版）</div>
+            </div>
+
+            <div class="comment">(350条评论)</div>
+
+            <div class="meta">储久良 &nbsp; 编著 &nbsp; 2018年07月 &nbsp; 清华大学出版社</div>
+
+            <p class="desc">
+              全书详细地介绍HTML、CSS、DIV、HTML5基础和CSS3应用、JavaScript、DOM与BOM、HTML5高级应用等部分的基本语法和关键应用。
+            </p>
+
+            <div class="buy-row">
+              <a href="#" class="action buy">购买</a>
+              <a href="#" class="action collect">收藏</a>
+              <span class="price">47.60元</span>
+              <span class="discount">（8.0折）</span>
+              <span class="old-price">定价：￥59.50元</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轮播图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+        body {
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .tb-promo {
+            position: relative;          
+            width: 520px;                
+            height: 280px;              
+            margin: 0 auto;              
+            overflow: hidden;           
+            border-radius: 10px;
+            background: #ddd;
+        }
+        .promo-imgs li {
+            position: absolute;       
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .promo-imgs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;         
+            display: block;
+        }
+        .prev,
+        .next {
+            position: absolute;
+            top: 50%;
+            margin-top: -20px;      
+            width: 32px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            line-height: 40px;
+            font-size: 18px;
+            z-index: 2;               
+        }
+        .prev { left: 0; }
+        .next { right: 0; }
+        .prev:hover,
+        .next:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .promo-nav {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            margin-left: -25px;       
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+        .promo-nav li {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+        .promo-nav li.active {
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="tb-promo" id="tbPromo">
+        <ul class="promo-imgs">
+            <li><img src="img\微信图片_20261028114028_49_41.jpg" alt="轮播图1"></li>
+            <li style="display:none"><img src="img\微信图片_20261028114029_50_41.jpg" alt="轮播图2"></li>
+            <li style="display:none"><img src="img\微信图片_20261028114030_51_41.jpg" alt="轮播图3"></li>
+        </ul>
+        <a href="javascript:;" class="prev" id="prev">&lt;</a>
+        <a href="javascript:;" class="next" id="next">&gt;</a>
+        <ul class="promo-nav" id="promoNav">
+            <li class="active" data-i="0"></li>
+            <li data-i="1"></li>
+            <li data-i="2"></li>
+        </ul>
+    </div>
+    <script>
+        var imgs  = document.querySelectorAll('.promo-imgs li'); 
+        var dots  = document.querySelectorAll('#promoNav li');     
+        var prev  = document.getElementById('prev');
+        var next  = document.getElementById('next');
+        var index = 0;                                             
+        function showImg(i) {
+            if (i < 0) i = imgs.length - 1;
+            if (i >= imgs.length) i = 0;
+            index = i;
+            for (var n = 0; n < imgs.length; n++) {
+                imgs[n].style.display = (n === index) ? 'block' : 'none';
+                dots[n].className     = (n === index) ? 'active' : '';
+            }
+        }
+        prev.onclick = function () {
+            showImg(index - 1);
+        };
+        next.onclick = function () {
+            showImg(index + 1);
+        };
+        for (var d = 0; d < dots.length; d++) {
+            dots[d].onclick = function () {
+                showImg(Number(this.getAttribute('data-i')));
+            };
+        }
+        var timer = setInterval(function () {
+            showImg(index + 1);
+        }, 3000);
+        var promo = document.getElementById('tbPromo');
+        promo.onmouseenter = function () { clearInterval(timer); };
+        promo.onmouseleave = function () {
+            timer = setInterval(function () { showImg(index + 1); }, 3000);
+        };
+    </script>
+</body>
+</html>
