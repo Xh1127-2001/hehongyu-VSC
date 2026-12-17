@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言寄语 · 衣袂风华</title>
+    <link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+
+    <!-- ========== 顶部导航栏 ========== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">衣袂<span>风华</span></a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="hanfu.html">服饰图鉴 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="han.html">汉代 · 曲裾深衣</a></li>
+                            <li><a href="weijin.html">魏晋 · 褒衣博带</a></li>
+                            <li><a href="tang.html">唐代 · 齐胸襦裙</a></li>
+                            <li><a href="song.html">宋代 · 褙子长衫</a></li>
+                            <li><a href="ming.html">明代 · 袄裙马面</a></li>
+                            <li><a href="qing.html">清代 · 旗装氅衣</a></li>
+                            <li><a href="minguo.html">民国 · 海派旗袍</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="pattern.html">纹样工艺 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pattern-cloud.html">祥云纹</a></li>
+                            <li><a href="pattern-lotus.html">缠枝莲纹</a></li>
+                            <li><a href="pattern-fret.html">回纹</a></li>
+                            <li><a href="pattern-baoxiang.html">宝相花纹</a></li>
+                            <li><a href="pattern-lianzhu.html">联珠纹</a></li>
+                            <li><a href="pattern-jiangya.html">海水江崖纹</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">网站介绍</a></li>
+                    <li><a href="message.html" class="active">留言寄语</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== 表单区域 ========== -->
+    <section class="section section--gray">
+        <div class="container">
+            <h2 class="section-title">留言寄语</h2>
+            <p class="section-sub">写下你最喜欢的朝代服饰与感想</p>
+
+            <!-- 表单：提交后由页面内 JS 给出提示，不连接后端 -->
+            <form class="form-wrap" id="msgForm">
+                <div class="form-group">
+                    <label for="username">姓名</label>
+                    <input type="text" id="username" name="username" placeholder="请输入你的称呼">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="请输入联系邮箱">
+                </div>
+
+                <div class="form-group">
+                    <label>性别</label>
+                    <div class="option-row">
+                        <label><input type="radio" name="gender" value="男"> 男</label>
+                        <label><input type="radio" name="gender" value="女"> 女</label>
+                        <label><input type="radio" name="gender" value="保密" checked> 保密</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>偏好的朝代服饰（可多选）</label>
+                    <div class="option-row">
+                        <label><input type="checkbox" name="dynasty" value="汉"> 汉代</label>
+                        <label><input type="checkbox" name="dynasty" value="唐"> 唐代</label>
+                        <label><input type="checkbox" name="dynasty" value="宋"> 宋代</label>
+                        <label><input type="checkbox" name="dynasty" value="明"> 明代</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">留言内容</label>
+                    <textarea id="content" name="content" placeholder="写下你对传统服饰的了解、喜爱或建议……"></textarea>
+                </div>
+
+                <button type="submit" class="btn">提交留言</button>
+                <p class="form-tip" id="tip"></p>
+            </form>
+
+            <!-- 留言记录：提交后即时追加，并用 localStorage 保留在本机 -->
+            <div class="msg-board">
+                <div class="msg-board-head">
+                    <h3 class="msg-board-title">留言记录</h3>
+                    <span class="msg-count" id="msgCount"></span>
+                </div>
+                <div class="msg-list" id="msgList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer">
+        <p>版权所有 © 2026 衣袂风华 · 中国传统服饰文化主题网站</p>
+        <p>制作者：243817311707 计科17班 何鸿宇</p>
+        <p class="footer-contact">联系方式：153****8221　|　地点：四川 · 成都</p>
+    </footer>
+
+    <!-- ========== 表单校验、留言记录（原生 JavaScript） ========== -->
+    <script>
+        (function () {
+            var STORE_KEY = 'hanfu:messages:v1';
+            var SEED = [
+                { name: '陈雨桐', tag: '明代', time: '2026-12-08 20:14', body: '明代袄裙的织金配色太耐看了，马面褶一层层压出来的秩序感，比照片更能说明问题。' },
+                { name: '李思远', tag: '唐代', time: '2026-12-09 10:32', body: '齐胸襦裙的飘逸感很难用静态图讲清楚，看完形制参数表才知道一条裙子分了几层。' },
+                { name: '王佳怡', tag: '宋代', time: '2026-12-09 19:45', body: '最喜欢回纹那一页，从商周雷纹一路讲到富贵不断头，脉络清楚，看完还想再看一遍。' }
+            ];
+
+            var listEl = document.getElementById('msgList');
+            var countEl = document.getElementById('msgCount');
+            var tip = document.getElementById('tip');
+
+            // 转义用户输入，避免把 HTML 当代码执行
+            function esc(v) {
+                return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function load() {
+                try {
+                    if (location.search.indexOf('reset=1') > -1) {
+                        localStorage.removeItem(STORE_KEY);
+                    }
+                } catch (err) {}
+                try {
+                    var raw = localStorage.getItem(STORE_KEY);
+                    if (raw) {
+                        var arr = JSON.parse(raw);
+                        if (arr && arr.length) { return arr; }
+                    }
+                } catch (err) {}
+                return SEED.slice();
+            }
+
+            function save(arr) {
+                try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (err) {}
+            }
+
+            function stamp() {
+                var d = new Date();
+                function p(n) { return n < 10 ? '0' + n : '' + n; }
+                return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+                       ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+            }
+
+            function render(arr, freshName) {
+                countEl.textContent = '共 ' + arr.length + ' 条寄语';
+                if (!arr.length) {
+                    listEl.innerHTML = '<p class="msg-empty">还没有留言，来写下第一条吧。</p>';
+                    return;
+                }
+                var html = '';
+                for (var i = 0; i < arr.length; i++) {
+                    var it = arr[i];
+                    var fresh = (freshName && i === 0 && it.name === freshName) ? ' is-new' : '';
+                    var initial = String(it.name || '读').charAt(0);
+                    html += '<article class="msg-card' + fresh + '">' +
+                              '<div class="msg-top">' +
+                                '<span class="msg-avatar">' + esc(initial) + '</span>' +
+                                '<span class="msg-name">' + esc(it.name) + '</span>' +
+                                (it.tag ? '<span class="msg-tag">' + esc(it.tag) + '</span>' : '') +
+                                '<span class="msg-time">' + esc(it.time) + '</span>' +
+                              '</div>' +
+                              '<p class="msg-body">' + esc(it.body) + '</p>' +
+                            '</article>';
+                }
+                listEl.innerHTML = html;
+            }
+
+            var messages = load();
+            render(messages);
+
+            document.getElementById('msgForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var name = document.getElementById('username').value.trim();
+                var email = document.getElementById('email').value.trim();
+                var content = document.getElementById('content').value.trim();
+                var picked = [];
+                var boxes = document.querySelectorAll('input[name="dynasty"]:checked');
+                for (var i = 0; i < boxes.length; i++) { picked.push(boxes[i].value); }
+
+                tip.style.color = '#A63A2E';
+                if (!name) { tip.textContent = '请填写你的姓名。'; return; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { tip.textContent = '请填写正确的邮箱地址。'; return; }
+                if (!content) { tip.textContent = '留言内容不能为空。'; return; }
+
+                messages.unshift({
+                    name: name,
+                    tag: picked.length ? picked.join(' / ') : '',
+                    time: stamp(),
+                    body: content
+                });
+                save(messages);
+                render(messages, name);
+                tip.style.color = '#2F4858';
+                tip.textContent = '感谢你的留言，' + name + '！寄语已记录，可在下方留言记录中查看。';
+                document.getElementById('msgForm').reset();
+            });
+        })();
+    </script>
+
+</body>
+</html>

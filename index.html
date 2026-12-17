@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衣袂风华 · 中国传统服饰文化</title>
+    <!-- 引入统一样式表 -->
+    <link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+
+    <!-- ========== 顶部导航栏 ========== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">衣袂<span>风华</span></a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">首页</a></li>
+                    <li class="dropdown">
+                        <a href="hanfu.html">服饰图鉴 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="han.html">汉代 · 曲裾深衣</a></li>
+                            <li><a href="weijin.html">魏晋 · 褒衣博带</a></li>
+                            <li><a href="tang.html">唐代 · 齐胸襦裙</a></li>
+                            <li><a href="song.html">宋代 · 褙子长衫</a></li>
+                            <li><a href="ming.html">明代 · 袄裙马面</a></li>
+                            <li><a href="qing.html">清代 · 旗装氅衣</a></li>
+                            <li><a href="minguo.html">民国 · 海派旗袍</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="pattern.html">纹样工艺 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pattern-cloud.html">祥云纹</a></li>
+                            <li><a href="pattern-lotus.html">缠枝莲纹</a></li>
+                            <li><a href="pattern-fret.html">回纹</a></li>
+                            <li><a href="pattern-baoxiang.html">宝相花纹</a></li>
+                            <li><a href="pattern-lianzhu.html">联珠纹</a></li>
+                            <li><a href="pattern-jiangya.html">海水江崖纹</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">网站介绍</a></li>
+                    <li><a href="message.html">留言寄语</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== 首屏循环视频 ========== -->
+    <section class="hero">
+        <!-- loop 循环播放；muted 静音以满足浏览器自动播放策略；playsinline 移动端内联播放 -->
+        <video src="images/hanfu-show.mp4?v=2" autoplay muted loop playsinline poster="images/hero-1.jpg"></video>
+        <div class="hero-mask">
+            <h1>衣袂风华</h1>
+            <p>交领右衽，宽袖长裾；一袭汉服，承载千年华夏衣冠之美。</p>
+            <!-- 首屏行动按钮：胶囊样式，借鉴现代官网 CTA 布局 -->
+            <div class="hero-actions">
+                <a href="hanfu.html" class="btn-pill">探索服饰图鉴</a>
+                <a href="pattern.html" class="btn-pill btn-pill--ghost">了解纹样工艺</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 网站简介 ========== -->
+    <section class="section">
+        <div class="container intro">
+            <div class="intro-img">
+                <img src="images/banner.jpg" alt="传统汉服群像">
+            </div>
+            <div class="intro-text">
+                <h2>何为汉服</h2>
+                <p>汉服，全称“汉民族传统服饰”，自黄帝垂衣裳而天下治，历经周、秦、汉、唐、宋、明等朝代的演变，形成了独树一帜的衣冠体系。</p>
+                <ul>
+                    <li>基本形制：交领右衽、宽袖束腰、上衣下裳或深衣相连。</li>
+                    <li>纹样寄托：云纹、缠枝、回纹等寓意吉祥，织于衣料之间。</li>
+                    <li>礼仪承载：服饰的颜色、款式与配饰，对应着时节、身份与礼仪。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 朝代服饰卡片 ========== -->
+    <section class="section section--gray">
+        <div class="container">
+            <h2 class="section-title">朝代衣冠</h2>
+            <p class="section-sub">点击卡片进入各朝代服饰详情页，查看馆藏文物原图与形制细节</p>
+            <div class="card-grid">
+                <a href="han.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/han.jpg" alt="汉代曲裾深衣"></div>
+                    <div class="card-body">
+                        <h3>汉代 · 曲裾深衣</h3>
+                        <p>交领右衽，曲裾绕襟，古朴端庄，深衣制度成型。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="weijin.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/weijin.jpg" alt="魏晋褒衣博带"></div>
+                    <div class="card-body">
+                        <h3>魏晋 · 褒衣博带</h3>
+                        <p>宽衫大袖，衣带当风，名士风度的清逸疏朗。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="tang.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/tang.jpg" alt="唐代齐胸襦裙"></div>
+                    <div class="card-body">
+                        <h3>唐代 · 齐胸襦裙</h3>
+                        <p>高腰长裙，披帛绕臂，色彩明丽，雍容华美。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="song.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/song.jpg" alt="宋代褙子长衫"></div>
+                    <div class="card-body">
+                        <h3>宋代 · 褙子长衫</h3>
+                        <p>对襟长褙，清雅素净，格调内敛，文人风尚。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="ming.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/ming.jpg" alt="明代袄裙马面裙"></div>
+                    <div class="card-body">
+                        <h3>明代 · 袄裙马面</h3>
+                        <p>立领长袄，马面褶裙，织金纹样，端庄利落。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="qing.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/qing.jpg" alt="清代旗装氅衣"></div>
+                    <div class="card-body">
+                        <h3>清代 · 旗装氅衣</h3>
+                        <p>立领大襟，镶滚繁绣，满族旗女的端庄华贵。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+                <a href="minguo.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/minguo.jpg" alt="民国海派旗袍"></div>
+                    <div class="card-body">
+                        <h3>民国 · 海派旗袍</h3>
+                        <p>立领盘扣，收腰开衩，中西合璧的摩登风华。</p>
+                        <p style="margin-top:10px; color:var(--red);">查看详情 →</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== 纹样预览 ========== -->
+    <section class="section section--dark">
+        <div class="container">
+            <h2 class="section-title">衣上纹样</h2>
+            <p class="section-sub">一针一线，皆是华夏审美</p>
+            <div class="card-grid triple">
+                <a href="pattern-cloud.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/cloud.jpg" alt="祥云纹"></div>
+                    <div class="card-body"><h3>祥云纹</h3><p>卷云舒展，寓意祥瑞高照。</p></div>
+                </a>
+                <a href="pattern-lotus.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/lotus.jpg" alt="缠枝莲纹"></div>
+                    <div class="card-body"><h3>缠枝莲纹</h3><p>莲蔓连绵，寓意生生不息。</p></div>
+                </a>
+                <a href="pattern-fret.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/fret.jpg" alt="回纹"></div>
+                    <div class="card-body"><h3>回纹</h3><p>往复不断，寓意福寿绵长。</p></div>
+                </a>
+                <a href="pattern-baoxiang.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/baoxiang.jpg" alt="宝相花纹"></div>
+                    <div class="card-body"><h3>宝相花纹</h3><p>层瓣放射，寓意富贵圆满。</p></div>
+                </a>
+                <a href="pattern-lianzhu.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/lianzhu.jpg" alt="联珠纹"></div>
+                    <div class="card-body"><h3>联珠纹</h3><p>圆珠连缀，寓意圆满连绵。</p></div>
+                </a>
+                <a href="pattern-jiangya.html" class="card" style="text-decoration:none; color:inherit;">
+                    <div class="card-img"><img src="images/jiangya.jpg" alt="海水江崖纹"></div>
+                    <div class="card-body"><h3>海水江崖纹</h3><p>海水山崖，寓意江山永固。</p></div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== 古风音频 ========== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="audio-box">
+                <p>聆听 · 传统雅乐（可循环播放）</p>
+                <audio src="audio/hanfu-theme.mp3" controls loop autoplay preload="auto"></audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer">
+        <p>版权所有 © 2026 衣袂风华 · 中国传统服饰文化主题网站</p>
+        <p>制作者：243817311707 计科17班 何鸿宇</p>
+        <p class="footer-contact">联系方式：153****8221　|　地点：四川 · 成都</p>
+    </footer>
+
+    <!-- 背景音乐自动播放：加载后尝试播放；被浏览器拦截时，首次点击/按键后续播 -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var bg = document.querySelector('audio');
+        if (!bg) return;
+        var events = ['pointerdown', 'touchstart', 'keydown', 'click'];
+        var onInteract = function () {
+          bg.play().then(function () {
+            // 成功播放后移除交互监听，避免重复触发
+            events.forEach(function (ev) { document.removeEventListener(ev, onInteract); });
+          }).catch(function () {});
+        };
+        bg.play().catch(function () {});  // 进入页面先尝试自动播放
+        events.forEach(function (ev) { document.addEventListener(ev, onInteract); });
+      });
+    </script>
+
+</body>
+</html>

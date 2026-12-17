@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站介绍 · 衣袂风华</title>
+    <!-- 引入统一样式表 -->
+    <link rel="stylesheet" href="css/style.css?v=19">
+</head>
+<body>
+
+    <!-- ========== 顶部导航栏 ========== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="index.html" class="logo">衣袂<span>风华</span></a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="hanfu.html">服饰图鉴 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="han.html">汉代 · 曲裾深衣</a></li>
+                            <li><a href="weijin.html">魏晋 · 褒衣博带</a></li>
+                            <li><a href="tang.html">唐代 · 齐胸襦裙</a></li>
+                            <li><a href="song.html">宋代 · 褙子长衫</a></li>
+                            <li><a href="ming.html">明代 · 袄裙马面</a></li>
+                            <li><a href="qing.html">清代 · 旗装氅衣</a></li>
+                            <li><a href="minguo.html">民国 · 海派旗袍</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="pattern.html">纹样工艺 <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pattern-cloud.html">祥云纹</a></li>
+                            <li><a href="pattern-lotus.html">缠枝莲纹</a></li>
+                            <li><a href="pattern-fret.html">回纹</a></li>
+                            <li><a href="pattern-baoxiang.html">宝相花纹</a></li>
+                            <li><a href="pattern-lianzhu.html">联珠纹</a></li>
+                            <li><a href="pattern-jiangya.html">海水江崖纹</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html" class="active">网站介绍</a></li>
+                    <li><a href="message.html">留言寄语</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== 页面介绍 + 视频展示 ========== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">网站介绍</h2>
+            <p class="section-sub">一袭衣裳里的中国 —— 用网页讲好传统服饰的故事</p>
+
+            <!-- 作品演示视频：点击播放，循环，原生控件 -->
+            <figure class="about-video">
+                <video src="images/demo.mp4?v=4"
+                       poster="images/hero-2.jpg"
+                       controls
+                       loop
+                       preload="metadata"
+                       playsinline>
+                    你的浏览器不支持 video 标签，可下载
+                    <a href="images/demo.mp4">此处</a>观看。
+                </video>
+                <figcaption>
+                    <strong>作品演示视频 · 衣袂风华</strong>
+                    讲解视频，2 分 54 秒，男声旁白 + 全程字幕，全程为浏览器全屏实拍录屏。
+                    内容依次为选题、版式思路、页面结构、技术点与成果展示，画面上保留了真实的
+                    鼠标移动、悬停下拉、点击卡片、滚动页面与填写表单的全过程。
+                    视频已内嵌在页面中，文件为 images/demo.mp4（8.2MB），点击即可播放。
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ========== 项目简介 + 数据 ========== -->
+    <section class="section section--gray">
+        <div class="container">
+            <div class="intro">
+                <div class="intro-img">
+                    <img src="images/banner.jpg" alt="汉服群像工笔插画">
+                </div>
+                <div class="intro-text">
+                    <h2>这是一个怎样的站点</h2>
+                    <ul>
+                        <li>以中国传统服饰为主题的文化展示站点，为 Web 前端期末考核而作。</li>
+                        <li>不依赖任何第三方框架，全部由原生 HTML、CSS 与 JavaScript 手写完成。</li>
+                        <li>从版式、交互到响应式布局独立实现，代码带注释、结构清晰。</li>
+                        <li>图片、视频与音频全部本地化，断网也可完整浏览。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 数据统计：四项核心规模 -->
+            <div class="stat-grid">
+                <div class="stat"><strong>7</strong><span>款朝代服饰</span></div>
+                <div class="stat"><strong>6</strong><span>种传统纹样</span></div>
+                <div class="stat"><strong>18</strong><span>个独立页面</span></div>
+                <div class="stat"><strong>0</strong><span>个第三方框架</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 技术实现 + 导览 ========== -->
+    <section class="section section--dark">
+        <div class="container">
+            <h2 class="section-title">技术实现</h2>
+            <p class="section-sub">克制的手法，稳定的结构</p>
+
+            <div class="detail-section tech-list">
+                <h3>结构与样式</h3>
+                <ul>
+                    <li>语义化骨架：header / nav / section / figure / footer 分层组织，18 个页面共用同一套结构。</li>
+                    <li>CSS 变量：一份 :root 统一定义纸白、浅灰、墨黑、描金与朱砂色，以及 22px 统一圆角。</li>
+                    <li>布局：Grid 承担卡片网格与图文分栏，Flex 承担导航、按钮与表单行，均可随视口收缩。</li>
+                </ul>
+
+                <h3>交互与动效</h3>
+                <ul>
+                    <li>悬停下拉浮层：opacity + visibility + translateY 组合过渡，纯 CSS 实现，不依赖脚本。</li>
+                    <li>卡片反馈：悬停上浮 6px、阴影加深、图片 1.05 倍缓慢推近。</li>
+                    <li>入场动效：@keyframes 淡入上移；首屏视频 12 秒循环，渐变遮罩保证文字可读。</li>
+                    <li>响应式：1000px / 640px 两级断点，卡片按 4 → 2 → 1 列自动换行。</li>
+                </ul>
+
+                <h3>内容来源</h3>
+                <ul>
+                    <li>服饰形制参考各代馆藏文物：马王堆素纱单衣、阿斯塔那绢衣彩绘木俑、黄昇墓褙子、孔府旧藏马面裙等。</li>
+                    <li>纹样释义依据传统吉祥纹样的通行考据，逐条注明寓意与流变。</li>
+                </ul>
+
+                <h3>设计思路</h3>
+                <ul>
+                    <li>选题：以「朝代」为纵轴串起七款衣冠，先看形制、再读细节，最后回到纹样，形成"衣—纹—意"的叙事线。</li>
+                    <li>版式：借现代官网的克制框架（毛玻璃细导航、全屏首屏、明暗交替段落、大圆角卡片），把国风配色收进秩序感里，避免元素堆砌。</li>
+                    <li>素材：AI 工笔复原立像负责形制直觉，博物馆馆藏原图负责事实依据，二者同页并置、互相印证。</li>
+                </ul>
+
+                <h3>制作流程</h3>
+                <ul>
+                    <li>定主题与页面结构，建 images / css / audio 目录，首页命名 index.html，其余页面英文命名。</li>
+                    <li>先写统一样式表：设计变量、导航、首屏、卡片、详情页、表单、页脚、响应式两档断点。</li>
+                    <li>再逐页填充内容：七款服饰与六种纹样各成一页，配馆藏原图与形制参数表。</li>
+                    <li>补交互：悬停下拉浮层、卡片上浮与图片缓推、入场动画、表单前端校验。</li>
+                    <li>自检与交付：逐页比对无错位，脚本校验全部本地链接无缺失，最后合成首页视频并打包。</li>
+                </ul>
+            </div>
+
+            <!-- 站点导览 -->
+            <div class="card-grid triple guide-grid">
+                <a href="hanfu.html" class="card">
+                    <div class="card-img"><img src="images/ming.jpg" alt="明代袄裙马面复原立像"></div>
+                    <div class="card-body">
+                        <h3>服饰图鉴</h3>
+                        <p>汉至民国七款衣冠，附馆藏文物原图与形制细节。</p>
+                    </div>
+                </a>
+                <a href="pattern.html" class="card">
+                    <div class="card-img"><img src="images/lotus.jpg" alt="缠枝莲纹线描"></div>
+                    <div class="card-body">
+                        <h3>纹样工艺</h3>
+                        <p>六种吉祥纹样，从祥云到海水江崖的历史脉络。</p>
+                    </div>
+                </a>
+                <a href="message.html" class="card">
+                    <div class="card-img"><img src="images/banner.jpg" alt="汉服群像工笔插画"></div>
+                    <div class="card-body">
+                        <h3>留言寄语</h3>
+                        <p>写下你最喜欢的朝代服饰，与同好交流感想。</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer">
+        <p>版权所有 © 2026 衣袂风华 · 中国传统服饰文化主题网站</p>
+        <p>制作者：243817311707 计科17班 何鸿宇</p>
+        <p class="footer-contact">联系方式：153****8221　|　地点：四川 · 成都</p>
+    </footer>
+
+</body>
+</html>
